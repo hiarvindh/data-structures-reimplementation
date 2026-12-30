@@ -9,6 +9,11 @@ import java.util.function.Predicate;
  */
 public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAccess, Cloneable, Serializable
 {
+	// The 3 following variables will be used to manage this ArrayList.
+	private int size;
+	private int capacity;
+	private E[] array;
+
 	/**
 	 * Constructs an empty list with an initial capacity of ten.
 	 */
