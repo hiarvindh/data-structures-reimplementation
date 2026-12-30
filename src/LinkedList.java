@@ -33,7 +33,9 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	 */
 	public LinkedList()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		this.size = 0;
+		this.head = null;
+		this.tail = null;
 	}
 
 	/**
@@ -43,7 +45,31 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	 */
 	public LinkedList(Collection<? extends E> c)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(c == null || c.contains(null))
+		{
+			throw new IllegalArgumentException("This LinkedList cannot contain null values");
+		}
+		Node<E> newNode;
+		this.size = 0;
+		this.head = null;
+		this.tail = null;
+		Iterator<? extends E> iterator = c.iterator();
+		while(iterator.hasNext())
+		{
+			newNode = new Node<>(iterator.next());
+			if(head == null)
+			{
+				head = newNode;
+				tail = newNode;
+			}
+			else
+			{
+				tail.next = newNode;
+				newNode.previous = tail;
+				tail = tail.next;
+			}
+			this.size++;
+		}
 	}
 
 	/**
