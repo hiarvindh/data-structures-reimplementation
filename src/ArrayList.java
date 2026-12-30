@@ -410,7 +410,12 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public int hashCode()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		int hash = 0;
+		for(int i = 0; i < this.size; i++)
+		{
+			hash = 31 * hash + this.array[i].hashCode();
+		}
+		return hash;
 	}
 
 	/**
