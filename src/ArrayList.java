@@ -86,7 +86,14 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@SuppressWarnings("unchecked")
 	private void ensureCapacity()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(this.size == this.capacity)
+		{
+			int newCap = this.capacity + this.capacity / 2;
+			E[] newArray = (E[]) new Object[newCap];
+			System.arraycopy(this.array, 0, newArray, 0, this.size);
+			this.capacity = newCap;
+			this.array = newArray;
+		}
 	}
 
 	/**
