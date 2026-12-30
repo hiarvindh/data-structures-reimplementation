@@ -348,7 +348,14 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public void forEach(Consumer<? super E> action)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(action == null)
+		{
+			throw new IllegalArgumentException("Illegal Action: " + action);
+		}
+		for(int i = 0; i < this.size; i++)
+		{
+			action.accept(this.array[i]);
+		}
 	}
 
 	/**
