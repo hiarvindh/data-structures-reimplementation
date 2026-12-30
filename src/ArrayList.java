@@ -702,7 +702,18 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E remove(int index)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(index < 0 || index >= this.size)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + index);
+		}
+		E removingValue = this.array[index];
+		for(int i = index; i < this.size - 1; i++)
+		{
+			this.array[i] = this.array[i + 1];
+		}
+		this.array[this.size - 1] = null;
+		this.size--;
+		return removingValue;
 	}
 
 	/**
@@ -713,7 +724,26 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean remove(Object o)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(o == null)
+		{
+			return false;
+		}
+		int index = 0;
+		while(index < this.size && !(this.array[index].equals(o)))
+		{
+			index++;
+		}
+		if(index == this.size)
+		{
+			return false;
+		}
+		for(int i = index; i < this.size - 1; i++)
+		{
+			this.array[i] = this.array[i + 1];
+		}
+		this.array[this.size - 1] = null;
+		this.size--;
+		return true;
 	}
 
 	/**
@@ -725,7 +755,39 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean removeAll(Collection<?> c)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(c == null)
+		{
+			throw new IllegalArgumentException("Illegal Collection");
+		}
+		if(c.isEmpty())
+		{
+			return false;
+		}
+		boolean listModified = false;
+		Iterator<?> iterator = c.iterator();
+		while(iterator.hasNext())
+		{
+			Object o = iterator.next();
+			int i = 0;
+			while(i < this.size)
+			{
+				if(this.array[i].equals(o))
+				{
+					for(int j = i; j < this.size - 1; j++)
+					{
+						this.array[j] = this.array[j + 1];
+					}
+					this.array[this.size - 1] = null;
+					this.size--;
+					listModified = true;
+				}
+				else
+				{
+					i++;
+				}
+			}
+		}
+		return listModified;
 	}
 
 	/**
@@ -735,7 +797,18 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E removeFirst()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(this.size == 0)
+		{
+			throw new NoSuchElementException("This list is empty");
+		}
+		E value = this.array[0];
+		for(int i = 0; i < this.size - 1; i++)
+		{
+			this.array[i] = this.array[i + 1];
+		}
+		this.array[this.size - 1] = null;
+		this.size--;
+		return value;
 	}
 
 	/**
@@ -747,7 +820,26 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean removeIf(Predicate<? super E> filter)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(filter == null)
+		{
+			throw new IllegalArgumentException("Illegal Predicate");
+		}
+		int write = 0;
+		for(int read = 0; read < this.size; read++)
+		{
+			E element = this.array[read];
+			if(!filter.test(element))
+			{
+				this.array[write++] = element;
+			}
+		}
+		boolean changed = write != this.size;
+		for(int i = write; i < this.size; i++)
+		{
+			this.array[i] = null;
+		}
+		this.size = write;
+		return changed;
 	}
 
 	/**
@@ -757,7 +849,14 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E removeLast()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(this.size == 0)
+		{
+			throw new NoSuchElementException("This list is empty");
+		}
+		E value = this.array[this.size - 1];
+		this.array[this.size - 1] = null;
+		this.size--;
+		return value;
 	}
 
 	/**
@@ -768,7 +867,27 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	protected void removeRange(int fromIndex, int toIndex)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(fromIndex < 0)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + fromIndex);
+		}
+		if(toIndex > this.size)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + toIndex);
+		}
+		if(fromIndex > toIndex)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + fromIndex + " > " + toIndex);
+		}
+		for(int i = fromIndex; i < toIndex; i++)
+		{
+			for(int j = fromIndex; j < this.size - 1; j++)
+			{
+				this.array[j] = this.array[j + 1];
+			}
+			this.array[this.size - 1] = null;
+			this.size--;
+		}
 	}
 
 	/**
