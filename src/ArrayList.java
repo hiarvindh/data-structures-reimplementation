@@ -60,6 +60,13 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 			this.capacity = 10;
 			this.array = (E[]) new Object[capacity];
 		}
+		else if(c.size() == 1)
+		{
+			this.size = 1;
+			this.capacity = 10;
+			this.array = (E[]) new Object[capacity];
+			this.array[0] = c.iterator().next();
+		}
 		else
 		{
 			this.size = 0;
