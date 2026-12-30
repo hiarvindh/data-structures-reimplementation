@@ -1,5 +1,6 @@
 import java.util.NoSuchElementException;
 import java.util.Spliterator;
+import java.util.Spliterators;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -961,7 +962,21 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public Spliterator<E> spliterator()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		return new Spliterators.AbstractSpliterator<E>(this.size, Spliterator.ORDERED)
+		{
+			private int cursor = 0;
+
+			@Override
+			public boolean tryAdvance(Consumer<? super E> action)
+			{
+				if(cursor >= ArrayList.this.size)
+				{
+					return false;
+				}
+				action.accept(ArrayList.this.array[cursor++]);
+				return true;
+			}
+		};
 	}
 
 	/**
