@@ -19,6 +19,7 @@ public abstract class AbstractSequentialList<E> extends AbstractList<E>
 	 * @param element the element to insert
 	 * @throws UnsupportedOperationException always, unless overridden
 	 */
+	@Override
 	public void add(int index, E element)
 	{
 		throw new UnsupportedOperationException();
@@ -32,6 +33,7 @@ public abstract class AbstractSequentialList<E> extends AbstractList<E>
 	 * @return true if this list changed as a result of the call
 	 * @throws UnsupportedOperationException always, unless overridden
 	 */
+	@Override
 	public boolean addAll(int index, Collection<? extends E> c)
 	{
 		throw new UnsupportedOperationException();
@@ -55,6 +57,7 @@ public abstract class AbstractSequentialList<E> extends AbstractList<E>
 	 * @return an iterator over this list
 	 * @throws UnsupportedOperationException always, unless overridden
 	 */
+	@Override
 	public Iterator<E> iterator()
 	{
 		throw new UnsupportedOperationException();
@@ -76,6 +79,7 @@ public abstract class AbstractSequentialList<E> extends AbstractList<E>
 	 * @return the removed element
 	 * @throws UnsupportedOperationException always, unless overridden
 	 */
+	@Override
 	public E remove(int index)
 	{
 		throw new UnsupportedOperationException();
@@ -89,6 +93,7 @@ public abstract class AbstractSequentialList<E> extends AbstractList<E>
 	 * @return the element previously at that position
 	 * @throws UnsupportedOperationException always, unless overridden
 	 */
+	@Override
 	public E set(int index, E element)
 	{
 		throw new UnsupportedOperationException();
