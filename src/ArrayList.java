@@ -206,7 +206,22 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean addAll(Collection<? extends E> c)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(c == null || c.contains(null))
+		{
+			throw new IllegalArgumentException("Illegal Collection: " + c);
+		}
+		if(c.isEmpty())
+		{
+			return false;
+		}
+		Iterator<? extends E> iterator = c.iterator();
+		while(iterator.hasNext())
+		{
+			ensureCapacity();
+			this.array[this.size] = iterator.next();
+			this.size++;
+		}
+		return true;
 	}
 
 	/**
