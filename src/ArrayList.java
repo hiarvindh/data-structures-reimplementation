@@ -17,6 +17,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	/**
 	 * Constructs an empty list with an initial capacity of ten.
 	 */
+	@SuppressWarnings("unchecked")
 	public ArrayList()
 	{
 		throw new UnsupportedOperationException("Not implemented yet.");
@@ -27,6 +28,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	 * @param initialCapacity the capacity to initialize the array with
 	 * @throw IllegalArgumentException if [initialCapacity] is less than or equal to 0
 	 */
+	@SuppressWarnings("unchecked")
 	public ArrayList(int initialCapacity)
 	{
 		throw new UnsupportedOperationException("Not implemented yet.");
@@ -37,6 +39,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	 * @param c Collection of values to initialize this ArrayList with
 	 * @throws IllegalArgumentException if the collection has less than or equal to 1 element
 	 */
+	@SuppressWarnings("unchecked")
 	public ArrayList(Collection<? extends E> c)
 	{
 		throw new UnsupportedOperationException("Not implemented yet.");
@@ -45,6 +48,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	/**
 	 * Ensures that the array controlling this ArrayList has enough space.
 	 */
+	@SuppressWarnings("unchecked")
 	private void ensureCapacity()
 	{
 		throw new UnsupportedOperationException("Not implemented yet.");
@@ -74,17 +78,13 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	}
 
 	/**
-	 *
-	 * @param <E>
-	 */
-
-	/**
 	 * Inserts all of the elements in the specified collection into this list, starting at the specified position.
 	 * @param index the position at which to insert the first element
 	 * @param c the elements to insert
 	 * @return true if this list changed as a result of the call
 	 * @throws IllegalArgumentException if the index is out of range or the collection is null
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public boolean addAll(int index, Collection<? extends E> c)
 	{
@@ -151,15 +151,6 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	 */
 	@Override
 	public boolean contains(Object o)
-	{
-		throw new UnsupportedOperationException("Not implemented yet.");
-	}
-
-	/**
-	 * Increases the capacity of this ArrayList instance, if necessary, to hold at least the given number of elements.
-	 * @param minCapacity the minimum capacity required
-	 */
-	public void ensureCapacity(int minCapacity)
 	{
 		throw new UnsupportedOperationException("Not implemented yet.");
 	}
@@ -432,6 +423,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	 * Returns an array containing all of the elements in this list in proper sequence.
 	 * @return an array of the elements
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public Object[] toArray()
 	{
@@ -444,6 +436,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	 * @return an array of the elements
 	 * @throws IllegalArgumentException if a is null
 	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public <T> T[] toArray(T[] a)
 	{
