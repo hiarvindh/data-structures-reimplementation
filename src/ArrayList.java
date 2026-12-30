@@ -426,7 +426,20 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public int indexOf(Object o)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(o == null)
+		{
+			return -1;
+		}
+		int i = 0;
+		while(i < this.size && !(this.array[i].equals(o)))
+		{
+			i++;
+		}
+		if(i >= this.size)
+		{
+			return -1;
+		}
+		return i;
 	}
 
 	/**
