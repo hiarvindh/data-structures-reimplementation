@@ -989,7 +989,20 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public List<E> subList(int fromIndex, int toIndex)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(fromIndex < 0)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + fromIndex);
+		}
+		if(toIndex > this.size)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + toIndex);
+		}
+		ArrayList<E> list = new ArrayList<>();
+		for(int i = fromIndex; i < toIndex; i++)
+		{
+			list.add(this.array[i]);
+		}
+		return list;
 	}
 
 	/**
