@@ -899,7 +899,26 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean retainAll(Collection<?> c)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(c == null)
+		{
+			throw new IllegalArgumentException("Illegal Collection: " + c);
+		}
+		int write = 0;
+		for(int read = 0; read < this.size; read++)
+		{
+			E element = this.array[read];
+			if(c.contains(element))
+			{
+				this.array[write++] = element;
+			}
+		}
+		boolean changed = write != this.size;
+		for(int i = write; i < this.size; i++)
+		{
+			this.array[i] = null;
+		}
+		this.size = write;
+		return changed;
 	}
 
 	/**
