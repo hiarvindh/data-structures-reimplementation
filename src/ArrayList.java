@@ -4,7 +4,7 @@ import java.util.function.Predicate;
 
 /**
  * @author arvindhvelrajan
- * @param <E> This is the variable making this a generic interface.
+ * @param <E> This is the variable making this a generic class.
  * This class declares all the methods necessary for the ArrayList class.
  */
 public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAccess, Cloneable, Serializable
