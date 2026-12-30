@@ -11,7 +11,7 @@ public interface Iterator<E>
 {
 	/**
 	 * @param action the action to be performed for each value yet to be parsed by the iterator
-	 * @throws
+	 * @throws NullPointerException if no action is provided
 	 */
 	default void forEachRemaining(Consumer<? super E> action)
 	{
