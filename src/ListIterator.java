@@ -18,6 +18,7 @@ public interface ListIterator<E> extends Iterator<E>
 	 *
 	 * @return true if next() would return an element
 	 */
+	@Override
 	boolean hasNext();
 
 	/**
