@@ -23,6 +23,11 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 		}
 	}
 
+	// The 3 following variables control this LinkedList structure.
+	private int size;
+	private Node<E> head;
+	private Node<E> tail;
+
 	/**
 	 * Constructs an empty list.
 	 */
