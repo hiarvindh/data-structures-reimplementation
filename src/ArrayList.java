@@ -317,7 +317,27 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean equals(Object o)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(this == o)
+		{
+			return true;
+		}
+		if(!(o instanceof ArrayList))
+		{
+			return false;
+		}
+		ArrayList<?> other = (ArrayList<?>) o;
+		if(this.size != other.size)
+		{
+			return false;
+		}
+		for(int i = 0; i < this.size; i++)
+		{
+			if(!this.array[i].equals(other.array[i]))
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
