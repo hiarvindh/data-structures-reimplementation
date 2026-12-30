@@ -253,7 +253,13 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public void addLast(E element)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(element == null)
+		{
+			throw new IllegalArgumentException("Illegal Element: " + element);
+		}
+		ensureCapacity();
+		this.array[this.size++] = element;
+		this.size++;
 	}
 
 	/**
