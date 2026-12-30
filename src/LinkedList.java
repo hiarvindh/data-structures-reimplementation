@@ -1,10 +1,500 @@
+import java.util.NoSuchElementException;
+import java.util.Spliterator;
 
 /**
  * @author arvindhvelrajan
  * @param <E> This is the variable making this a generic class.
  * This class declares all the methods necessary for the ArrayList class.
  */
-public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>, Deque<E>,
+public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>, Deque<E>, Cloneable, Serializable
 {
-	
+	/**
+	 * Constructs an empty list.
+	 */
+	public LinkedList()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Constructs a list containing the elements of the specified collection, in the order they are returned by the collection's iterator.
+	 * @param c Collection of values to initialize this LinkedList object with
+	 * @throws IllegalArgumentException if the provided collection is null or contains null values
+	 */
+	public LinkedList(Collection<? extends E> c)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Inserts the specified element at the specified position in this list.
+	 * @param index the location at which to add the provided value
+	 * @param element the value to be added to the specified location
+	 * @throws IllegalArgumentException if element is null
+	 * @throws IndexOutOfBoundsException if the provided index is out of bounds
+	 */
+	@Override
+	public void add(int index, E element)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Appends the specified element to the end of this list.
+	 * @param e the element to be appended to this list
+	 * @return true (as specified by Collection.add)
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public boolean add(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Inserts all of the elements in the specified collection into this list, starting at the specified position.
+	 * @param index the position at which to insert the first element from the specified collection
+	 * @param c the collection containing elements to be added to this list
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the collection is null or contains a null element
+	 * @throws IndexOutOfBoundsException if the provided index is out of bounds
+	 */
+	@Override
+	public boolean addAll(int index, Collection<? extends E> c)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Appends all of the elements in the specified collection to the end of this list, in the order
+	 * that they are returned by the specified collection's iterator.
+	 * @param c the collection containing elements to be added to this list
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the collection is null or contains a null element
+	 */
+	@Override
+	public boolean addAll(Collection<? extends E> c)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Inserts the specified element at the beginning of this list.
+	 * @param e the element to add
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public void addFirst(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Appends the specified element to the end of this list.
+	 * @param e the element to add
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public void addLast(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes all of the elements from this list.
+	 */
+	@Override
+	public void clear()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns a shallow copy of this LinkedList.
+	 */
+	@Override
+	public Object clone()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns true if this list contains the specified element.
+	 * @param o the Object to find the existence of in this list
+	 */
+	@Override
+	public boolean contains(Object o)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns true if this list contains all the elements in the specified collection
+	 * @param c collection of values to find the existence of
+	 */
+	@Override
+	public boolean containsAll(Collection<?> c)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns an iterator over the elements in this deque in reverse sequential order.
+	 */
+	@Override
+	public Iterator<E> descendingIterator()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves, but does not remove, the head (first element) of this list.
+	 */
+	@Override
+	public E element()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns the element at the specified position in this list.
+	 *
+	 * @param index the location at which to retrieve a value from
+	 * @throws IndexOutOfBoundsException if the provided index is out of bounds
+	 */
+	@Override
+	public E get(int index)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns the first element in this list.
+	 * @throws NoSuchElementException if this list is empty
+	 */
+	@Override
+	public E getFirst()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns the last element in this list.
+	 * @throws NoSuchElementException if this list is empty
+	 */
+	@Override
+	public E getLast()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns the index of the first occurrence of the specified element in this list, or -1 if this list does not contain the element.
+	 * @param o the Object to find the first occurrence of
+	 */
+	@Override
+	public int indexOf(Object o)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns true if this list is empty, false otherwise
+	 */
+	@Override
+	public boolean isEmpty()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * @return an iterator over the elements in this LinkedList in chronological order
+	 */
+	@Override
+	public Iterator<E> iterator()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns the index of the last occurrence of the specified element in this list, or -1 if this list does not contain the element.
+	 * @param o the Object to find the last occurrence of
+	 */
+	@Override
+	public int lastIndexOf(Object o)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns a list-iterator of the elements in this list (in proper sequence)
+	 */
+	@Override
+	public ListIterator<E> listIterator()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns a list-iterator of the elements in this list (in proper sequence), starting at the specified position in the list.
+	 * @param index the location from which to start this list-iterator from
+	 * @throws IndexOutOfBoundsException if the provided index is out of bounds
+	 */
+	@Override
+	public ListIterator<E> listIterator(int index)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Adds the specified element as the tail (last element) of this list.
+	 * @param e the element to add
+	 * @return true if the element was added
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public boolean offer(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Inserts the specified element at the front of this list.
+	 * @param e the element to add
+	 * @return true if the element was added
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public boolean offerFirst(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Inserts the specified element at the end of this list.
+	 * @param e the element to add
+	 * @return true if the element was added
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public boolean offerLast(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves, but does not remove, the head (first element) of this list.
+	 */
+	@Override
+	public E peek()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves, but does not remove, the first element of this list, or returns null if this list is empty.
+	 */
+	@Override
+	public E peekFirst()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves, but does not remove, the last element of this list, or returns null if this list is empty.
+	 */
+	@Override
+	public E peekLast()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves and removes the head (first element) of this list.
+	 */
+	@Override
+	public E poll()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves and removes the first element of this list, or returns null if this list is empty.
+	 */
+	@Override
+	public E pollFirst()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves and removes the last element of this list, or returns null if this list is empty.
+	 */
+	@Override
+	public E pollLast()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Pops an element from the stack represented by this list.
+	 */
+	@Override
+	public E pop()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Pushes an element onto the stack represented by this list.
+	 * @param e the element to push
+	 * @throws IllegalArgumentException if element is null
+	 */
+	@Override
+	public void push(E e)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Retrieves and removes the head (first element) of this list.
+	 * @throws IllegalStateException if this list is already empty
+	 */
+	@Override
+	public E remove()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes the element at the specified position in this list.
+	 * @param index the location at which to remove a value from
+	 * @throws IndexOutOfBoundsException if the provided index is out of bounds
+	 */
+	@Override
+	public E remove(int index)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes the first occurrence of the specified element from this list, if it is present.
+	 * @param o the value to be removed
+	 */
+	@Override
+	public boolean remove(Object o)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes and returns the first element from this list.
+	 * @throws IllegalStateException if this list is already empty
+	 */
+	@Override
+	public E removeFirst()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes the first occurrence of the specified element in this list (when traversing the list from head to tail).
+	 * @param o the object to find and remove the first occurrence of
+	 * @return true if this list has been structurally modified, false otherwise
+	 */
+	@Override
+	public boolean removeFirstOccurrence(Object o)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes and returns the last element from this list.
+	 * @throws IllegalStateException if this list is already empty
+	 */
+	@Override
+	public E removeLast()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Removes the last occurrence of the specified element in this list (when traversing the list from head to tail).
+	 * @param o the object to find and remove the last occurrence of
+	 * @return true if this list has been structurally modified, false otherwise
+	 */
+	@Override
+	public boolean removeLastOccurrence(Object o)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns a reverse-ordered view of this collection.
+	 */
+	@Override
+	public LinkedList<E> reversed()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Replaces the element at the specified position in this list with the specified element.
+	 * @param index the index of the element to replace
+	 * @param element the element to be stored at the specified position
+	 * @return the element previously at the specified position
+	 * @throws IllegalArgumentException if element is null
+	 * @throws IndexOutOfBoundsException if the provided index is out of bounds
+	 */
+	@Override
+	public E set(int index, E element)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns the number of elements in this list.
+	 */
+	@Override
+	public int size()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Creates a late-binding and fail-fast Spliterator over the elements in this list.
+	 */
+	@Override
+	public Spliterator<E> spliterator()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns an array containing all of the elements in this list in proper sequence (from first to last element).
+	 */
+	@Override
+	public Object[] toArray()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns an array containing all of the elements in this list in proper sequence (from first to last element); the runtime type of the returned array is that of the specified array.
+	 * @param a an array of type T[] whose runtime we must mimic
+	 */
+	@Override
+	public <T> T[] toArray(T[] a)
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
+
+	/**
+	 * Returns a readable and formatted String version of this LinkedList
+	 */
+	@Override
+	public String toString()
+	{
+		throw new UnsupportedOperationException("Not supported yet.");
+	}
 }
