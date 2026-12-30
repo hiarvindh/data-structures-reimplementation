@@ -1013,7 +1013,9 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public Object[] toArray()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		E[] newArray = (E[]) new Object[this.size];
+		System.arraycopy(this.array, 0, newArray, 0, this.size);
+		return newArray;
 	}
 
 	/**
@@ -1026,7 +1028,20 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public <T> T[] toArray(T[] a)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(a == null)
+		{
+			throw new IllegalArgumentException("Illegal Array: " + a);
+		}
+		if(a.length < this.size)
+		{
+			a = (T[]) java.lang.reflect.Array.newInstance(a.getClass().getComponentType(), this.size);
+		}
+		System.arraycopy(this.array, 0, a, 0, this.size);
+		if(a.length > this.size)
+		{
+			a[this.size] = null;
+		}
+		return a;
 	}
 
 	/**
