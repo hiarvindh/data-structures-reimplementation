@@ -459,7 +459,26 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public Iterator<E> iterator()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		return new Iterator<>()
+		{
+			private int cursor = 0;
+
+			@Override
+			public boolean hasNext()
+			{
+				return this.cursor < ArrayList.this.size;
+			}
+
+			@Override
+			public E next()
+			{
+				if(!hasNext())
+				{
+					throw new NoSuchElementException();
+				}
+				return ArrayList.this.array[this.cursor++];
+			}
+		};
 	}
 
 	/**
