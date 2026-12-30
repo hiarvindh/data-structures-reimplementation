@@ -158,7 +158,43 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public boolean addAll(int index, Collection<? extends E> c)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(c == null || c.contains(null))
+		{
+			throw new IllegalArgumentException("Illegal Collection: " + c);
+		}
+		if(index < 0 || index > size)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + index);
+		}
+		if(c.isEmpty())
+		{
+			return false;
+		}
+		if(index == this.size)
+		{
+			Iterator<? extends E> iterator = c.iterator();
+			while(iterator.hasNext())
+			{
+				ensureCapacity();
+				this.array[this.size] = iterator.next();
+				this.size++;
+			}
+		}
+		else
+		{
+			E[] values = (E[]) c.toArray();
+			for(int i = values.length - 1; i >= 0; i--)
+			{
+				ensureCapacity();
+				for(int j = this.size; j > index; j--)
+				{
+					this.array[j] = values[j - 1];
+				}
+				this.array[index] = values[i];
+				this.size++;
+			}
+		}
+		return true;
 	}
 
 	/**
