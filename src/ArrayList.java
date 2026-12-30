@@ -1,3 +1,7 @@
+import java.util.Spliterator;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+
 /**
  * @author arvindhvelrajan
  * @param <E> This is the variable making this a generic interface.
@@ -5,5 +9,456 @@
  */
 public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAccess, Cloneable, Serializable
 {
-	
+	/**
+	 * Constructs an empty list with an initial capacity of ten.
+	 */
+	public ArrayList()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Constructs an empty list with the specified initial capacity.
+	 * @param initialCapacity the capacity to initialize the array with
+	 * @throw IllegalArgumentException if [initialCapacity] is less than or equal to 0
+	 */
+	public ArrayList(int initialCapacity)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Constructs a list containing the elements of the specified collection, in the order they are returned by the collection's iterator.
+	 * @param c Collection of values to initialize this ArrayList with
+	 * @throws IllegalArgumentException if the collection has less than or equal to 1 element
+	 */
+	public ArrayList(Collection<? extends E> c)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Ensures that the array controlling this ArrayList has enough space.
+	 */
+	private void ensureCapacity()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Inserts the specified element at the specified position in this list.
+	 * @param index the location at which to add a value
+	 * @param element the value to be added to this ArrayList
+	 * @throws IllegalArgumentException if the value is null or index is less than 0 or index is greater than or equal to the array's length
+	 */
+	@Override
+	public void add(int index, E element)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Appends the specified element to the end of this list.
+	 * @param e the value to be added to this ArrayList
+	 * @throws IllegalArgumentException if the value is null
+	 */
+	@Override
+	public boolean add(E e)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 *
+	 * @param <E>
+	 */
+
+	/**
+	 * Inserts all of the elements in the specified collection into this list, starting at the specified position.
+	 * @param index the position at which to insert the first element
+	 * @param c the elements to insert
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the index is out of range or the collection is null
+	 */
+	@Override
+	public boolean addAll(int index, Collection<? extends E> c)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Appends all of the elements in the specified collection to the end of this list.
+	 * @param c the elements to append
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the collection is null
+	 */
+	@Override
+	public boolean addAll(Collection<? extends E> c)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Adds an element as the first element of this list.
+	 * @param element the element to add
+	 * @throws IllegalArgumentException if the value is null
+	 */
+	@Override
+	public void addFirst(E element)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Adds an element as the last element of this list.
+	 * @param element the element to add
+	 * @throws IllegalArgumentException if the value is null
+	 */
+	@Override
+	public void addLast(E element)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes all of the elements from this list.
+	 */
+	@Override
+	public void clear()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns a shallow copy of this ArrayList instance.
+	 * @return a shallow copy of this list
+	 */
+	@Override
+	public Object clone()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns true if this list contains the specified element.
+	 * @param o the element to search for
+	 * @return true if the element is present
+	 */
+	@Override
+	public boolean contains(Object o)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Increases the capacity of this ArrayList instance, if necessary, to hold at least the given number of elements.
+	 * @param minCapacity the minimum capacity required
+	 */
+	public void ensureCapacity(int minCapacity)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Compares the specified object with this list for equality.
+	 * @param o the object to compare with this list
+	 * @return true if the object is an equal list
+	 */
+	@Override
+	public boolean equals(Object o)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Performs the given action for each element until all elements have been processed or the action throws an exception.
+	 * @param action the action to perform for each element
+	 * @throws IllegalArgumentException if the action is null
+	 */
+	@Override
+	public void forEach(Consumer<? super E> action)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns the element at the specified position in this list.
+	 * @param index the position of the element to return
+	 * @return the element at that position
+	 * @throws IllegalArgumentException if index is less than 0 or greater than or equal to size()
+	 */
+	@Override
+	public E get(int index)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Gets the first element of this list.
+	 * @return the first element
+	 */
+	@Override
+	public E getFirst()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Gets the last element of this list.
+	 * @return the last element
+	 */
+	@Override
+	public E getLast()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns the hash code value for this list.
+	 * @return the hash code
+	 */
+	@Override
+	public int hashCode()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns the index of the first occurrence of the specified element, or -1 if this list does not contain it.
+	 * @param o the element to search for
+	 * @return the index of the first occurrence, or -1
+	 */
+	@Override
+	public int indexOf(Object o)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns true if this list contains no elements.
+	 * @return true if empty
+	 */
+	@Override
+	public boolean isEmpty()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns an iterator over the elements in this list in proper sequence.
+	 * @return an iterator over this list
+	 */
+	@Override
+	public Iterator<E> iterator()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns the index of the last occurrence of the specified element, or -1 if this list does not contain it.
+	 * @param o the element to search for
+	 * @return the index of the last occurrence, or -1
+	 */
+	@Override
+	public int lastIndexOf(Object o)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns a list iterator over the elements in this list.
+	 * @return a list iterator over this list
+	 */
+	@Override
+	public ListIterator<E> listIterator()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns a list iterator over the elements in this list, starting at the specified position.
+	 * @param index the starting position
+	 * @return a list iterator over this list
+	 * @throws IllegalArgumentException if index is less than 0 or greater than size()
+	 */
+	@Override
+	public ListIterator<E> listIterator(int index)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes the element at the specified position in this list.
+	 * @param index the position of the element to remove
+	 * @return the removed element
+	 * @throws IllegalArgumentException if index is less than 0 or greater than or equal to size()
+	 */
+	@Override
+	public E remove(int index)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes the first occurrence of the specified element from this list, if it is present.
+	 * @param o the element to remove
+	 * @return true if this list changed as a result of the call
+	 */
+	@Override
+	public boolean remove(Object o)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes from this list all of its elements that are contained in the specified collection.
+	 * @param c the elements to remove
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the collection is null
+	 */
+	@Override
+	public boolean removeAll(Collection<?> c)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes and returns the first element of this list.
+	 * @return the removed element
+	 */
+	@Override
+	public E removeFirst()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes all of the elements of this list that satisfy the given predicate.
+	 * @param filter the condition that selects elements to remove
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the predicate is null
+	 */
+	@Override
+	public boolean removeIf(Predicate<? super E> filter)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes and returns the last element of this list.
+	 * @return the removed element
+	 */
+	@Override
+	public E removeLast()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Removes from this list all of the elements whose index is between fromIndex, inclusive, and toIndex, exclusive.
+	 * @param fromIndex the first index to remove
+	 * @param toIndex the index after the last index to remove
+	 */
+	@Override
+	protected void removeRange(int fromIndex, int toIndex)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Retains only the elements in this list that are contained in the specified collection.
+	 * @param c the elements to keep
+	 * @return true if this list changed as a result of the call
+	 * @throws IllegalArgumentException if the collection is null
+	 */
+	@Override
+	public boolean retainAll(Collection<?> c)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Replaces the element at the specified position in this list with the specified element.
+	 * @param index the position to replace
+	 * @param element the new element
+	 * @return the element previously at that position
+	 * @throws IllegalArgumentException if index is less than 0 or greater than or equal to size()
+	 */
+	@Override
+	public E set(int index, E element)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns the number of elements in this list.
+	 * @return the size of this list
+	 */
+	@Override
+	public int size()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Creates a late-binding and fail-fast Spliterator over the elements in this list.
+	 * @return a Spliterator over this list
+	 */
+	@Override
+	public Spliterator<E> spliterator()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns a view of the portion of this list between fromIndex, inclusive, and toIndex, exclusive.
+	 * @param fromIndex the start of the range, inclusive
+	 * @param toIndex the end of the range, exclusive
+	 * @return a view of that range
+	 * @throws IllegalArgumentException if the indexes are out of range or fromIndex is greater than toIndex
+	 */
+	@Override
+	public List<E> subList(int fromIndex, int toIndex)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns an array containing all of the elements in this list in proper sequence.
+	 * @return an array of the elements
+	 */
+	@Override
+	public Object[] toArray()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns an array containing all of the elements in this list, with the runtime type of the specified array.
+	 * @param a the array to fill if it is large enough; otherwise a new array of the same type is allocated
+	 * @return an array of the elements
+	 * @throws IllegalArgumentException if a is null
+	 */
+	@Override
+	public <T> T[] toArray(T[] a)
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Trims the capacity of this ArrayList instance to be the list's current size.
+	 */
+	public void trimToSize()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
+
+	/**
+	 * Returns a String version of this ArrayList that is readable to the user
+	 */
+	@Override
+	public String toString()
+	{
+		throw new UnsupportedOperationException("Not implemented yet.");
+	}
 }
