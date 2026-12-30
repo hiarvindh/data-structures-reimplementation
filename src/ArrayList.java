@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
@@ -367,7 +368,11 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E get(int index)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(index < 0 || index >= size)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + index);
+		}
+		return this.array[index];
 	}
 
 	/**
@@ -377,7 +382,11 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E getFirst()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(this.size == 0)
+		{
+			throw new NoSuchElementException("ArrayList empty");
+		}
+		return this.array[0];
 	}
 
 	/**
@@ -387,7 +396,11 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E getLast()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(this.size == 0)
+		{
+			throw new NoSuchElementException("ArrayList empty");
+		}
+		return this.array[this.size - 1];
 	}
 
 	/**
