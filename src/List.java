@@ -7,6 +7,11 @@ import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.UnaryOperator;
 
+/**
+ * @author arvindhvelrajan
+ * @param <E> This is the variable making this a generic interface.
+ * This interface declares all the methods necessary for the List interface.
+ */
 public interface List<E> extends SequencedCollection<E>
 {
 	/**
