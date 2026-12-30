@@ -931,7 +931,17 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public E set(int index, E element)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(element == null)
+		{
+			throw new IllegalArgumentException("Illegal Element");
+		}
+		if(index < 0 || index >= this.size)
+		{
+			throw new IllegalArgumentException("Illegal Index: " + index);
+		}
+		E oldValue = this.array[index];
+		this.array[index] = element;
+		return oldValue;
 	}
 
 	/**
