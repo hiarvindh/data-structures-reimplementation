@@ -10,6 +10,8 @@ import java.util.function.Consumer;
 public interface Iterator<E>
 {
 	/**
+	 * Performs the action provided for each of the elements not yet processed
+	 *
 	 * @param action the action to be performed for each value yet to be parsed by the iterator
 	 * @throws NullPointerException if no action is provided
 	 */
