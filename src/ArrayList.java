@@ -20,18 +20,26 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@SuppressWarnings("unchecked")
 	public ArrayList()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		this.size = 0;
+		this.capacity = 10;
+		this.array = (E[]) new Object[capacity];
 	}
 
 	/**
 	 * Constructs an empty list with the specified initial capacity.
 	 * @param initialCapacity the capacity to initialize the array with
-	 * @throw IllegalArgumentException if [initialCapacity] is less than or equal to 0
+	 * @throw IllegalArgumentException if [initialCapacity] is less than or equal to 1
 	 */
 	@SuppressWarnings("unchecked")
 	public ArrayList(int initialCapacity)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(initialCapacity <= 1)
+		{
+			throw new IllegalArgumentException("Illegal Capacity: " + initialCapacity);
+		}
+		this.size = 0;
+		this.capacity = initialCapacity;
+		this.array = (E[]) new Object[capacity];
 	}
 
 	/**
@@ -42,7 +50,27 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@SuppressWarnings("unchecked")
 	public ArrayList(Collection<? extends E> c)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(c == null || c.contains(null))
+		{
+			throw new IllegalArgumentException("Illegal Collection: " + c);
+		}
+		if(c.isEmpty())
+		{
+			this.size = 0;
+			this.capacity = 10;
+			this.array = (E[]) new Object[capacity];
+		}
+		else
+		{
+			this.size = 0;
+			this.capacity = c.size() + c.size() / 2;
+			this.array = (E[]) new Object[capacity];
+			Iterator<? extends E> it = c.iterator();
+			while(it.hasNext())
+			{
+				this.array[size++] = it.next();
+			}
+		}
 	}
 
 	/**
