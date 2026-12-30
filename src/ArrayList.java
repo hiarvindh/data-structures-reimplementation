@@ -1063,6 +1063,30 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public String toString()
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		StringBuilder buff = new StringBuilder();
+		buff.append("[");
+		for(int i = 0; i < this.size; i++)
+		{
+			boolean isString = (this.array[i] instanceof String);
+			boolean isCharacter = (this.array[i] instanceof Character);
+			if(isString)
+			{
+				buff.append("\"").append(this.array[i]).append("\"");
+			}
+			else if(isCharacter)
+			{
+				buff.append("'").append(this.array[i]).append("'");
+			}
+			else
+			{
+				buff.append(this.array[i]);
+			}
+			if(i < this.size - 1)
+			{
+				buff.append(", ");
+			}
+		}
+		buff.append("]");
+		return buff.toString();
 	}
 }
