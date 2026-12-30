@@ -232,7 +232,17 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 	@Override
 	public void addFirst(E element)
 	{
-		throw new UnsupportedOperationException("Not implemented yet.");
+		if(element == null)
+		{
+			throw new IllegalArgumentException("Illegal Element: " + element);
+		}
+		ensureCapacity();
+		for(int i = this.size; i > 0; i--)
+		{
+			this.array[i] = this.array[i - 1];
+		}
+		this.array[0] = element;
+		this.size++;
 	}
 
 	/**
