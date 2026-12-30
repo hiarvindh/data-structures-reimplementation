@@ -16,7 +16,7 @@ public interface Iterable<T>
 	 */
 	default void forEach(Consumer<? super T> action)
 	{
-		throw new UnsupportedOperationException("Not implemented yet");
+		throw new UnsupportedOperationException("Will not be implemented for Iterable. Implement at own will.");
 	}
 
 	/**
@@ -29,6 +29,6 @@ public interface Iterable<T>
 	 */
 	default Spliterator<T> spliterator()
 	{
-		throw new UnsupportedOperationException("Not implemented yet");
+		throw new UnsupportedOperationException("Will not be implemented for Iterable. Implement at own will.");
 	}
 }
