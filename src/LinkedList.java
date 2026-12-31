@@ -719,7 +719,176 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public ListIterator<E> listIterator()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		return new ListIterator<>()
+		{
+			private Node<E> current = head;
+			private Node<E> lastReturned = null;
+			private int currentIndex = 0;
+
+			/**
+			 * Inserts an element before the cursor (optional operation).
+			 *
+			 * @param e the element to insert
+			 * @throws UnsupportedOperationException always, unless overridden
+			 */
+			public void add(E e)
+			{
+				if(e == null)
+				{
+					throw new IllegalArgumentException("Illegal Element: " + e);
+				}
+				Node<E> pred = (current == null) ? tail : current.previous;
+				Node<E> newNode = new Node<>(e);
+				if(pred == null)
+				{
+					head = newNode;
+				}
+				else
+				{
+					pred.next = newNode;
+				}
+				if(current == null)
+				{
+					tail = newNode;
+				}
+				else
+				{
+					current.previous = newNode;
+				}
+				size++;
+				currentIndex++;
+				lastReturned = null;
+			}
+
+			/**
+			 * Returns true if there are more elements when traversing forward.
+			 *
+			 * @return true if next() would return an element
+			 */
+			@Override
+			public boolean hasNext()
+			{
+				return current != null;
+			}
+
+			/**
+			 * Returns true if there are more elements when traversing backward.
+			 *
+			 * @return true if previous() would return an element
+			 */
+			public boolean hasPrevious()
+			{
+				return current.previous != null;
+			}
+
+			/**
+			 * Returns the next element and advances the cursor.
+			 *
+			 * @return the next element
+			 * @throws NoSuchElementException if there is no next element
+			 */
+			@Override
+			public E next()
+			{
+				if(current == null)
+				{
+					throw new NoSuchElementException("This list has no more elements to traverse");
+				}
+				lastReturned = current;
+				current = current.next;
+				currentIndex++;
+				return lastReturned.data;
+			}
+
+			/**
+			 * Returns the index of the element that next() would return, or the list size at the end.
+			 *
+			 * @return the next index
+			 */
+			public int nextIndex()
+			{
+				return currentIndex;
+			}
+
+			/**
+			 * Returns the previous element and moves the cursor backward.
+			 *
+			 * @return the previous element
+			 * @throws NoSuchElementException if there is no previous element
+			 */
+			public E previous()
+			{
+				if(current.previous == null)
+				{
+					throw new NoSuchElementException("This list has no more elements to traverse");
+				}
+				current = current.previous;
+				lastReturned = current;
+				currentIndex--;
+				return lastReturned.data;
+			}
+
+			/**
+			 * Returns the index of the element that previous() would return, or -1 at the beginning.
+			 *
+			 * @return the previous index
+			 */
+			public int previousIndex()
+			{
+				return currentIndex - 1;
+			}
+
+			/**
+			 * Removes the last element returned by next() or previous() (optional operation).
+			 *
+			 * @throws UnsupportedOperationException always, unless overridden
+			 */
+			@Override
+			public void remove()
+			{
+				if(lastReturned == null)
+				{
+					throw new IllegalStateException("You must call previous() or next() before calling remove()");
+				}
+				else if(lastReturned.previous == null)
+				{
+					head = head.next;
+					lastReturned.next = null;
+					head.previous = null;
+				}
+				else if(lastReturned.next == null)
+				{
+					tail = tail.previous;
+					lastReturned.previous = null;
+					tail.next = null;
+				}
+				else
+				{
+					lastReturned.previous.next = lastReturned.next;
+					lastReturned.next.previous = lastReturned.previous;
+					lastReturned.previous = null;
+					lastReturned.next = null;
+				}
+				size--;
+				lastReturned = null;
+			}
+
+			/**
+			 * Replaces the last element returned by next() or previous() (optional operation).
+			 *
+			 * @param e the replacement element
+			 * @throws IllegalArgumentException if the provided replacement value is null
+			 */
+			@Override
+			public void set(E e)
+			{
+				if(e == null)
+				{
+					throw new IllegalArgumentException("Illegal Argument: " + e);
+				}
+				lastReturned.data = e;
+			}
+		};
 	}
 
 	/**
@@ -730,7 +899,180 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public ListIterator<E> listIterator(int index)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(index < 0 || index > this.size)
+		{
+			throw new IndexOutOfBoundsException("Index (" + index + ") is out of bounds");
+		}
+		return new ListIterator<>()
+		{
+			private Node<E> current = head;
+			private Node<E> lastReturned = null;
+			private int currentIndex = index;
+
+			/**
+			 * Inserts an element before the cursor (optional operation).
+			 *
+			 * @param e the element to insert
+			 * @throws UnsupportedOperationException always, unless overridden
+			 */
+			public void add(E e)
+			{
+				if(e == null)
+				{
+					throw new IllegalArgumentException("Illegal Element: " + e);
+				}
+				Node<E> pred = (current == null) ? tail : current.previous;
+				Node<E> newNode = new Node<>(e);
+				if(pred == null)
+				{
+					head = newNode;
+				}
+				else
+				{
+					pred.next = newNode;
+				}
+				if(current == null)
+				{
+					tail = newNode;
+				}
+				else
+				{
+					current.previous = newNode;
+				}
+				size++;
+				currentIndex++;
+				lastReturned = null;
+			}
+
+			/**
+			 * Returns true if there are more elements when traversing forward.
+			 *
+			 * @return true if next() would return an element
+			 */
+			@Override
+			public boolean hasNext()
+			{
+				return current != null;
+			}
+
+			/**
+			 * Returns true if there are more elements when traversing backward.
+			 *
+			 * @return true if previous() would return an element
+			 */
+			public boolean hasPrevious()
+			{
+				return current.previous != null;
+			}
+
+			/**
+			 * Returns the next element and advances the cursor.
+			 *
+			 * @return the next element
+			 * @throws NoSuchElementException if there is no next element
+			 */
+			@Override
+			public E next()
+			{
+				if(current == null)
+				{
+					throw new NoSuchElementException("This list has no more elements to traverse");
+				}
+				lastReturned = current;
+				current = current.next;
+				currentIndex++;
+				return lastReturned.data;
+			}
+
+			/**
+			 * Returns the index of the element that next() would return, or the list size at the end.
+			 *
+			 * @return the next index
+			 */
+			public int nextIndex()
+			{
+				return currentIndex;
+			}
+
+			/**
+			 * Returns the previous element and moves the cursor backward.
+			 *
+			 * @return the previous element
+			 * @throws NoSuchElementException if there is no previous element
+			 */
+			public E previous()
+			{
+				if(current.previous == null)
+				{
+					throw new NoSuchElementException("This list has no more elements to traverse");
+				}
+				current = current.previous;
+				lastReturned = current;
+				currentIndex--;
+				return lastReturned.data;
+			}
+
+			/**
+			 * Returns the index of the element that previous() would return, or -1 at the beginning.
+			 *
+			 * @return the previous index
+			 */
+			public int previousIndex()
+			{
+				return currentIndex - 1;
+			}
+
+			/**
+			 * Removes the last element returned by next() or previous() (optional operation).
+			 *
+			 * @throws UnsupportedOperationException always, unless overridden
+			 */
+			@Override
+			public void remove()
+			{
+				if(lastReturned == null)
+				{
+					throw new IllegalStateException("You must call previous() or next() before calling remove()");
+				}
+				else if(lastReturned.previous == null)
+				{
+					head = head.next;
+					lastReturned.next = null;
+					head.previous = null;
+				}
+				else if(lastReturned.next == null)
+				{
+					tail = tail.previous;
+					lastReturned.previous = null;
+					tail.next = null;
+				}
+				else
+				{
+					lastReturned.previous.next = lastReturned.next;
+					lastReturned.next.previous = lastReturned.previous;
+					lastReturned.previous = null;
+					lastReturned.next = null;
+				}
+				size--;
+				lastReturned = null;
+			}
+
+			/**
+			 * Replaces the last element returned by next() or previous() (optional operation).
+			 *
+			 * @param e the replacement element
+			 * @throws IllegalArgumentException if the provided replacement value is null
+			 */
+			@Override
+			public void set(E e)
+			{
+				if(e == null)
+				{
+					throw new IllegalArgumentException("Illegal Argument: " + e);
+				}
+				lastReturned.data = e;
+			}
+		};
 	}
 
 	/**
