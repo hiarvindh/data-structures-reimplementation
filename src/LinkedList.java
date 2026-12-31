@@ -1,5 +1,6 @@
 import java.util.NoSuchElementException;
 import java.util.Spliterator;
+import java.util.function.Consumer;
 
 /**
  * @author arvindhvelrajan
@@ -417,7 +418,90 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public Iterator<E> descendingIterator()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		return new Iterator<>()
+		{
+			private Node<E> current = tail;
+			private Node<E> lastReturned = null;
+
+			/**
+			 * Performs the action provided for each of the elements not yet processed
+			 *
+			 * @param action the action to be performed for each value yet to be parsed by the iterator
+			 * @throws IllegalArgumentException if no action is provided
+			 */
+			@Override
+			public void forEachRemaining(Consumer<? super E> action)
+			{
+				if(action == null)
+				{
+					throw new IllegalArgumentException("Illegal Action: " + action);
+				}
+				while(current != null)
+				{
+					action.accept(current.data);
+				}
+			}
+			/**
+			 * @return true if the iteration has more elements
+			 */
+			@Override
+			public boolean hasNext()
+			{
+				return current != null;
+			}
+
+			/**
+			 * @return the next element in the iteration
+			 * @throws NoSuchElementException if the iteration has no more elements
+			 */
+			@Override
+			public E next()
+			{
+				if(current == null)
+				{
+					throw new NoSuchElementException();
+				}
+				lastReturned = current;
+				current = current.previous;
+				return lastReturned.data;
+			}
+
+			/**
+			 * Removes the last element returned by next() from the underlying collection.
+			 *
+			 * @throws UnsupportedOperationException if the remove operation is not supported by this iterator
+			 * @throws IllegalStateException if next() has not been called, or remove() was already called after the last call to next()
+			 */
+			@Override
+			public void remove()
+			{
+				if(lastReturned == null)
+				{
+					throw new IllegalStateException();
+				}
+				else if(lastReturned.previous == null)
+				{
+					head = head.next;
+					lastReturned.next = null;
+					head.previous = null;
+				}
+				else if(lastReturned.next == null)
+				{
+					tail = tail.previous;
+					lastReturned.previous = null;
+					tail.next = null;
+				}
+				else
+				{
+					lastReturned.previous.next = lastReturned.next;
+					lastReturned.next.previous = lastReturned.previous;
+					lastReturned.previous = null;
+					lastReturned.next = null;
+				}
+				size--;
+				lastReturned = null;
+			}
+		};
 	}
 
 	/**
