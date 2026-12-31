@@ -1,5 +1,6 @@
 import java.util.NoSuchElementException;
 import java.util.Spliterator;
+import java.util.Spliterators;
 import java.util.function.Consumer;
 
 /**
@@ -1764,7 +1765,22 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public Spliterator<E> spliterator()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		return new Spliterators.AbstractSpliterator<E>(this.size, Spliterator.ORDERED)
+		{
+			private Node<E> current = head;
+
+			@Override
+			public boolean tryAdvance(Consumer<? super E> action)
+			{
+				if(current == null)
+				{
+					return false;
+				}
+				action.accept(current.data);
+				current = current.next;
+				return true;
+			}
+		};
 	}
 
 	/**
