@@ -1654,7 +1654,56 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public LinkedList<E> reversed()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		return new LinkedList<>()
+		{
+			@Override
+			public void addFirst(E e)
+			{
+				LinkedList.this.addLast(e);
+			}
+
+			@Override
+			public void addLast(E e)
+			{
+				LinkedList.this.addFirst(e);
+			}
+
+			@Override
+			public E getFirst()
+			{
+				return LinkedList.this.getLast();
+			}
+
+			@Override
+			public E getLast()
+			{
+				return LinkedList.this.getFirst();
+			}
+
+			@Override
+			public E removeFirst()
+			{
+				return LinkedList.this.removeLast();
+			}
+
+			@Override
+			public E removeLast()
+			{
+				return LinkedList.this.removeFirst();
+			}
+
+			@Override
+			public LinkedList<E> reversed()
+			{
+				return LinkedList.this;
+			}
+
+			@Override
+			public int size()
+			{
+				return LinkedList.this.size();
+			}
+		};
 	}
 
 	/**
