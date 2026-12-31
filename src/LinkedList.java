@@ -559,7 +559,11 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public E getLast()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(tail == null)
+		{
+			throw new NoSuchElementException("This doubly linked list is empty");
+		}
+		return tail.data;
 	}
 
 	/**
