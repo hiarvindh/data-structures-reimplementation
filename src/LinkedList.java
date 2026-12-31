@@ -694,11 +694,23 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	/**
 	 * Returns the index of the last occurrence of the specified element in this list, or -1 if this list does not contain the element.
 	 * @param o the Object to find the last occurrence of
+	 * @return the location of the last occurrence of the provided Object
 	 */
 	@Override
 	public int lastIndexOf(Object o)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(o == null)
+		{
+			return -1;
+		}
+		int i = this.size - 1;
+		Node<E> current = tail;
+		while(i >= 0 && !(current.data.equals(o)))
+		{
+			i--;
+			current = current.previous;
+		}
+		return i;
 	}
 
 	/**
