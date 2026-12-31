@@ -1344,7 +1344,23 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public E remove()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(head == null)
+		{
+			throw new NoSuchElementException("This LinkedList is empty");
+		}
+		Node<E> removingNode = head;
+		head = head.next;
+		removingNode.next = null;
+		if(head == null)
+		{
+			tail = null;
+		}
+		else
+		{
+			head.previous = null;
+		}
+		this.size--;
+		return removingNode.data;
 	}
 
 	/**
@@ -1355,7 +1371,41 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public E remove(int index)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(index < 0 || index >= this.size)
+		{
+			throw new IndexOutOfBoundsException("Index (" + index + ") is out of bounds");
+		}
+		Node<E> removingNode = head;
+		for(int i = 0; i < index; i++)
+		{
+			removingNode = removingNode.next;
+		}
+		if(removingNode.previous == null && removingNode.next == null)
+		{
+			head = null;
+			tail = null;
+		}
+		else if(removingNode.previous == null)
+		{
+			head = head.next;
+			removingNode.next = null;
+			head.previous = null;
+		}
+		else if(removingNode.next == null)
+		{
+			tail = tail.previous;
+			removingNode.previous = null;
+			tail.next = null;
+		}
+		else
+		{
+			removingNode.previous.next = removingNode.next;
+			removingNode.next.previous = removingNode.previous;
+			removingNode.previous = null;
+			removingNode.next = null;
+		}
+		this.size--;
+		return removingNode.data;
 	}
 
 	/**
@@ -1365,17 +1415,65 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public boolean remove(Object o)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(o == null)
+		{
+			return false;
+		}
+		Node<E> removingNode = head;
+		while(removingNode != null && !(removingNode.data.equals(o)))
+		{
+			removingNode = removingNode.next;
+		}
+		if(removingNode == null)
+		{
+			return false;
+		}
+		else if(removingNode.previous == null && removingNode.next == null)
+		{
+			this.size = 0;
+			head = null;
+			tail = null;
+		}
+		else if(removingNode.previous == null)
+		{
+			head = head.next;
+			removingNode.next = null;
+			head.previous = null;
+		}
+		else if(removingNode.next == null)
+		{
+			tail = tail.previous;
+			removingNode.previous = null;
+			tail.next = null;
+		}
+		else
+		{
+			removingNode.previous.next = removingNode.next;
+			removingNode.next.previous = removingNode.previous;
+			removingNode.previous = null;
+			removingNode.next = null;
+		}
+		this.size--;
+		return true;
 	}
 
 	/**
 	 * Removes and returns the first element from this list.
-	 * @throws IllegalStateException if this list is already empty
+	 * @throws NoSuchElementException if this list is already empty
 	 */
 	@Override
 	public E removeFirst()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(head == null)
+		{
+			throw new NoSuchElementException("This LinkedList is empty");
+		}
+		Node<E> removingNode = head;
+		head = head.next;
+		removingNode.next = null;
+		head.previous = null;
+		this.size--;
+		return removingNode.data;
 	}
 
 	/**
@@ -1386,17 +1484,72 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public boolean removeFirstOccurrence(Object o)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(o == null)
+		{
+			return false;
+		}
+		Node<E> removingNode = head;
+		while(removingNode != null && !(removingNode.data.equals(o)))
+		{
+			removingNode = removingNode.next;
+		}
+		if(removingNode == null)
+		{
+			return false;
+		}
+		else if(removingNode.previous == null && removingNode.next == null)
+		{
+			this.size = 0;
+			head = null;
+			tail = null;
+		}
+		else if(removingNode.previous == null)
+		{
+			head = head.next;
+			removingNode.next = null;
+			head.previous = null;
+		}
+		else if(removingNode.next == null)
+		{
+			tail = tail.previous;
+			removingNode.previous = null;
+			tail.next = null;
+		}
+		else
+		{
+			removingNode.previous.next = removingNode.next;
+			removingNode.next.previous = removingNode.previous;
+			removingNode.previous = null;
+			removingNode.next = null;
+		}
+		this.size--;
+		return true;
 	}
 
 	/**
 	 * Removes and returns the last element from this list.
-	 * @throws IllegalStateException if this list is already empty
+	 * @throws NoSuchElementException if this list is already empty
 	 */
 	@Override
 	public E removeLast()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(tail == null)
+		{
+			throw new NoSuchElementException("This LinkedList is empty");
+		}
+		Node<E> removingNode = tail;
+		tail = tail.previous;
+		removingNode.previous = null;
+		if(tail == null)
+		{
+			head = null;
+		}
+		else
+		{
+			tail.next = null;
+		}
+		this.size--;
+		return removingNode.data;
 	}
 
 	/**
@@ -1407,7 +1560,92 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public boolean removeLastOccurrence(Object o)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(o == null)
+		{
+			return false;
+		}
+		Node<E> removingNode = tail;
+		while(removingNode != null && !(removingNode.data.equals(o)))
+		{
+			removingNode = removingNode.previous;
+		}
+		if(removingNode == null)
+		{
+			return false;
+		}
+		else if(removingNode.previous == null && removingNode.next == null)
+		{
+			this.size = 0;
+			head = null;
+			tail = null;
+		}
+		else if(removingNode.previous == null)
+		{
+			head = head.next;
+			removingNode.next = null;
+			head.previous = null;
+		}
+		else if(removingNode.next == null)
+		{
+			tail = tail.previous;
+			removingNode.previous = null;
+			tail.next = null;
+		}
+		else
+		{
+			removingNode.previous.next = removingNode.next;
+			removingNode.next.previous = removingNode.previous;
+			removingNode.previous = null;
+			removingNode.next = null;
+		}
+		this.size--;
+		return true;
+	}
+
+	/**
+	 * Removes every element that is also contained in the given collection (optional operation).
+	 *
+	 * @param c the elements to remove
+	 * @return true if this list changed
+	 */
+	@Override
+	public boolean removeAll(Collection<?> c)
+	{
+		if(c == null)
+		{
+			throw new IllegalArgumentException("Illegal Collection: " + c);
+		}
+		boolean changed = false;
+		Node<E> current = head;
+		while(current != null)
+		{
+			Node<E> nextNode = current.next;
+			if(c.contains(current.data))
+			{
+				if(current.previous == null)
+				{
+					head = nextNode;
+				}
+				else
+				{
+					current.previous.next = nextNode;
+				}
+				if(nextNode == null)
+				{
+					tail = current.previous;
+				}
+				else
+				{
+					nextNode.previous = current.previous;
+				}
+				current.previous = null;
+				current.next = null;
+				size--;
+				changed = true;
+			}
+			current = nextNode;
+		}
+		return changed;
 	}
 
 	/**
