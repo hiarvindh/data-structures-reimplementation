@@ -1339,7 +1339,7 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 
 	/**
 	 * Retrieves and removes the head (first element) of this list.
-	 * @throws IllegalStateException if this list is already empty
+	 * @throws NoSuchElementException if this list is already empty
 	 */
 	@Override
 	public E remove()
