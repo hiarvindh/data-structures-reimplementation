@@ -1790,7 +1790,14 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public Object[] toArray()
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		E[] values = (E[]) new Object[this.size];
+		Node<E> current = head;
+		for(int i = 0; i < this.size; i++)
+		{
+			values[i] = current.data;
+			current = current.next;
+		}
+		return values;
 	}
 
 	/**
@@ -1801,7 +1808,24 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public <T> T[] toArray(T[] a)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(a == null)
+		{
+			throw new IllegalArgumentException("Illegal Array: " + a);
+		}
+		if(a.length < this.size)
+		{
+			a = (T[]) java.lang.reflect.Array.newInstance(a.getClass().getComponentType(), this.size);
+		}
+		int i = 0;
+		for(Node<E> current = head; current != null; current = current.next)
+		{
+			a[i++] = (T) current.data;
+		}
+		if(a.length > this.size)
+		{
+			a[this.size] = null;
+		}
+		return a;
 	}
 
 	/**
