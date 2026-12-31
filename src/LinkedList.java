@@ -1717,7 +1717,36 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements List<E>,
 	@Override
 	public E set(int index, E element)
 	{
-		throw new UnsupportedOperationException("Not supported yet.");
+		if(element == null)
+		{
+			throw new IllegalArgumentException("Illegal Argument: " + element);
+		}
+		if(index < 0 || index >= this.size)
+		{
+			throw new IndexOutOfBoundsException("Index (" + index + ") out of bounds");
+		}
+		Node<E> current = head;
+		E value = current.data;
+		if(index == 0)
+		{
+			current.data = element;
+		}
+		else if(index == this.size - 1)
+		{
+			current = tail;
+			value = current.data;
+			current.data = element;
+		}
+		else
+		{
+			for(int i = 0; i < index; i++)
+			{
+				current = current.next;
+			}
+			value = current.data;
+			current.data = element;
+		}
+		return value;
 	}
 
 	/**
