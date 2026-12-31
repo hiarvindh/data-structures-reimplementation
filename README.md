@@ -23,6 +23,15 @@ to learn how the Java Collections Framework works internally.
 ArrayList<String> list = new ArrayList<>();
 list.add("a");
 list.add("b");
+System.out.println(list);
+System.out.println(list.contains("a")); // true
+```
+OR
+```java
+List<String> list = new ArrayList<>();
+list.add("a");
+list.add("b");
+System.out.println(list);
 System.out.println(list.contains("a")); // true
 ```
 
